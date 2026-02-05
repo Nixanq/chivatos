@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Los chivatos</title>
+
+    <style>
+        body {
+            background-color: #c2a57a; /* marrón flojo */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        h1 {
+            color: black;
+            margin-bottom: 50px;
+        }
+
+        button {
+            padding: 18px 40px;
+            margin: 20px;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        /* Animación al pasar el ratón */
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Animación al hacer click */
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #guillotina {
+            background-color: #8b0000;
+            color: white;
+        }
+
+        #perdonar {
+            background-color: #2e8b57;
+            color: white;
+        }
+
+        #resultado {
+            margin-top: 40px;
+            font-size: 26px;
+            font-weight: bold;
+            color: black;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>¿Qué se hace con los chivatos?</h1>
+
+    <button id="guillotina" onclick="guillotina()">Guillotina</button>
+    <button id="perdonar" onclick="perdonar()">Perdonarlo</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        // Crear contexto de audio
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function sonidoBueno() {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = "triangle";
+            osc.frequency.value = 600; // sonido agradable
+            gain.gain.value = 0.15;
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.25);
+        }
+
+        function sonidoMalo() {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = "sawtooth";
+            osc.frequency.value = 120; // sonido feo
+            gain.gain.value = 0.2;
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.4);
+        }
+
+        function guillotina() {
+            sonidoBueno();
+            document.getElementById("resultado").innerText = "¡Viva la guillotina!";
+        }
+
+        function perdonar() {
+            sonidoMalo();
+            document.getElementById("resultado").innerText = "Eres un ssemer como brahim";
+        }
+    </script>
+
+</body>
+</html>
